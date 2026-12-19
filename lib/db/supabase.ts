@@ -7,7 +7,7 @@ import { DEFAULT_SETTINGS, type Order, type Product, type Settings, type Zone } 
 let client: SupabaseClient | null = null;
 function sb(): SupabaseClient {
   if (!client) {
-    client = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    client = createClient(process.env.SUPABASE_URL!.trim(), process.env.SUPABASE_SERVICE_ROLE_KEY!.trim(), {
       auth: { persistSession: false },
     });
   }

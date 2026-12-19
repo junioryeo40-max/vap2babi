@@ -5,7 +5,7 @@ const COOKIE = "vap_admin";
 const MAX_AGE = 60 * 60 * 24 * 14; // 14 jours
 
 function secret(): string {
-  const s = process.env.SESSION_SECRET;
+  const s = process.env.SESSION_SECRET?.trim();
   if (!s || s.length < 16) {
     throw new Error("SESSION_SECRET manquant ou trop court (16 caractères minimum).");
   }
@@ -23,7 +23,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function checkPassword(input: string): boolean {
-  const pw = process.env.ADMIN_PASSWORD;
+  const pw = process.env.ADMIN_PASSWORD?.trim();
   if (!pw) throw new Error("ADMIN_PASSWORD manquant.");
   return safeEqual(sign(input), sign(pw));
 }
